@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout title="MyApp" description="A new Astro project">
+  <section class="hero min-h-[80vh]">
+    <div class="hero-content text-center">
+      <div class="max-w-lg">
+        <h1 class="text-5xl font-bold">Hello, world!</h1>
+        <p class="py-6 text-base-content/70">
+          Your new Astro project is ready. Start building something great.
+        </p>
+        <a href="/contact" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
