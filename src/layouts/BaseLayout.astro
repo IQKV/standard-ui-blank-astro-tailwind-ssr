@@ -30,6 +30,16 @@ const canonicalUrl = canonical
   ? new URL(canonical, siteUrl).toString()
   : new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, siteUrl).toString();
+
+// Plausible Analytics config supplied at runtime via container env vars.
+// Read from process.env (server-side runtime) so different environments can
+// carry different origins/domains without rebuilding the image.
+const rawPlausibleOrigin = (process.env.PUBLIC_PLAUSIBLE_ORIGIN ?? "").trim();
+const plausibleOrigin = /^https?:\/\/[A-Za-z0-9._\-:]+$/.test(rawPlausibleOrigin)
+  ? rawPlausibleOrigin
+  : null;
+const plausibleDomain = (process.env.PUBLIC_PLAUSIBLE_DOMAIN ?? "").trim() || null;
+const plausibleEnabled = Boolean(plausibleOrigin);
 ---
 
 <!doctype html>
@@ -67,19 +77,27 @@ const ogImageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, siteU
     <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Privacy-friendly analytics by Plausible -->
-    <script async src="https://plausible.infra.iqkv.com/js/pa-Mztj7APGjf4qQSN-TA-pU.js"></script>
-    <script is:inline>
-      window.plausible =
-        window.plausible ||
-        function (...args) {
-          window.plausible.q = window.plausible.q || [];
-          window.plausible.q.push(args);
-        };
-      window.plausible.init = function (options) {
-        window.plausible.o = options || {};
-      };
-      window.plausible.init();
-    </script>
+    {plausibleEnabled && (
+      <>
+        <script
+          async
+          src={`${plausibleOrigin}/js/pa-Mztj7APGjf4qQSN-TA-pU.js`}
+          data-domain={plausibleDomain ?? undefined}
+        ></script>
+        <script is:inline>
+          window.plausible =
+            window.plausible ||
+            function (...args) {
+              window.plausible.q = window.plausible.q || [];
+              window.plausible.q.push(args);
+            };
+          window.plausible.init = function (options) {
+            window.plausible.o = options || {};
+          };
+          window.plausible.init();
+        </script>
+      </>
+    )}
   </head>
   <body class="relative flex min-h-screen flex-col overflow-x-hidden">
     <a
