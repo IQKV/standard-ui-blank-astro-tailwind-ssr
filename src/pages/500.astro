@@ -4,13 +4,18 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 export const prerender = true;
 ---
 
-<BaseLayout title="Server error" description="Something went wrong on our end.">
-  <section class="flex flex-col items-center justify-center flex-1 px-4 py-20 text-center animate-fade-in">
-    <p class="text-8xl font-bold text-error mb-4 animate-slide-up">500</p>
-    <h1 class="text-3xl font-bold mb-3 animate-slide-up">Something went wrong</h1>
-    <p class="text-base-content/60 mb-8 max-w-sm animate-slide-up">
+<BaseLayout title="Server error" description="Something went wrong on our end." noindex={true}>
+  <section class="flex flex-1 animate-fade-in flex-col items-center justify-center px-4 py-20 text-center">
+    <p class="mb-4 animate-slide-up text-8xl font-bold text-red-600">500</p>
+    <h1 class="mb-3 animate-slide-up text-3xl font-bold">Something went wrong</h1>
+    <p class="mb-8 max-w-sm animate-slide-up text-neutral-600">
       An unexpected error occurred on our end. Please try again in a moment.
     </p>
-    <a href="/" class="btn btn-primary animate-slide-up">Back to home</a>
+    <a
+      href="/"
+      class="animate-slide-up rounded-full bg-neutral-900 px-8 py-3 text-white transition-colors hover:bg-neutral-700"
+    >
+      Back to home
+    </a>
   </section>
 </BaseLayout>

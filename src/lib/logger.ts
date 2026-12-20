@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- this module is the console transport for structured logs */
 /**
  * Minimal structured logger.
  * Writes JSON lines to stderr so log aggregators (CloudWatch, Datadog, etc.)

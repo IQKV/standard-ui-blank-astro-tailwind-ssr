@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "node",
+    "jsx-a11y",
+    "vitest"
+  ],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true,
+    "astro": true,
+    "vitest": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [
+    "dist",
+    ".astro",
+    ".output",
+    "coverage",
+    "node_modules",
+    "**/*.config.js",
+    "**/*.config.mjs",
+    "**/*.config.ts"
+  ],
+  "rules": {
+    "import/no-unassigned-import": "off"
+  }
+}

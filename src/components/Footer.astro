@@ -2,10 +2,11 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer footer-center bg-base-200 text-base-content p-6 mt-auto">
-  <aside>
-    <p class="text-sm text-base-content/60">
-      © {year} MyApp. All rights reserved.
-    </p>
-  </aside>
+<footer role="contentinfo" class="mt-auto border-t border-neutral-200">
+  <div class="container mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row">
+    <p class="text-xs text-neutral-500">© {year}. All rights reserved.</p>
+    <a href="/" class="text-xs text-neutral-500 transition-colors hover:text-neutral-900">
+      Home
+    </a>
+  </div>
 </footer>

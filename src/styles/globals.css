@@ -1,44 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /*
- * DaisyUI v5 custom theme override for Tailwind v3.
- * @plugin syntax requires Tailwind v4 — with v3 we override CSS variables directly.
- * Targets the built-in "light" theme used via data-theme="light" on <html>.
+ * Tailwind CSS v4 — CSS-first configuration.
+ *
+ * - `@source` makes the scanned content scope explicit (Tailwind auto-detects
+ *   sources, but being explicit documents intent and keeps build output out).
+ * - `@theme` declares design tokens; there is no tailwind.config.js.
  */
-[data-theme="light"] {
-  /* Primary: indigo #6366f1 */
-  --color-primary: oklch(0.585 0.233 277);
-  --color-primary-content: oklch(1 0 0); /* white */
+@source "../";
 
-  /* Secondary: purple #8b5cf6 */
-  --color-secondary: oklch(0.606 0.247 303);
-  --color-secondary-content: oklch(1 0 0);
+@theme {
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
 
-  /* Accent: green #10b981 */
-  --color-accent: oklch(0.696 0.17 162);
-  --color-accent-content: oklch(1 0 0);
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
 
-  /* Neutral: #1f2937 */
-  --color-neutral: oklch(0.278 0.029 256);
-  --color-neutral-content: oklch(1 0 0);
-
-  /* Base */
-  --color-base-100: oklch(1 0 0);
-  --color-base-200: oklch(0.984 0.003 247);
-  --color-base-300: oklch(0.968 0.007 247);
-  --color-base-content: oklch(0.145 0.016 256);
-
-  /* Semantic */
-  --color-info: oklch(0.623 0.214 259);
-  --color-info-content: oklch(1 0 0);
-  --color-success: oklch(0.696 0.17 162);
-  --color-success-content: oklch(1 0 0);
-  --color-warning: oklch(0.769 0.188 70);
-  --color-warning-content: oklch(1 0 0);
-  --color-error: oklch(0.628 0.258 29);
-  --color-error-content: oklch(1 0 0);
+  @keyframes slideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
@@ -47,6 +40,6 @@
   }
 
   body {
-    @apply antialiased;
+    @apply bg-white text-neutral-900 antialiased;
   }
 }

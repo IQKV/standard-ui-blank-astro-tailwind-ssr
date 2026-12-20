@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": [
+    // Referenced from tooling config strings rather than imports.
+    "@release-it/conventional-changelog",
+    "cz-conventional-changelog",
+    // Scaffolding the layout ships for the release/build tooling it does not wire up yet.
+    "glob",
+    "tsdown",
+    // Dependency reserved for the contact form the starter is set up for.
+    "resend",
+    // Required by the `jsxImportSource: "react"` TypeScript setting.
+    "react",
+  ],
+}

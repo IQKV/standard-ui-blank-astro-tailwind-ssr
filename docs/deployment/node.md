@@ -1,7 +1,7 @@
 # Node.js Deployment
 
 The project uses Astro's **server** output mode with the `@astrojs/node` standalone adapter.  
-All pages explicitly set `export const prerender = true` to be statically pre-rendered at build time. Only the `/api/contact` endpoint is SSR (no prerender flag), handled by the Node.js server at runtime.
+Error pages (`404`, `500`) set `export const prerender = true` to be statically pre-rendered at build time. The landing page is SSR (no prerender), handled by the Node.js server at runtime.
 
 ## Requirements
 
@@ -14,11 +14,6 @@ Copy `.env.example` to `.env` and fill in the values:
 
 ```bash
 PUBLIC_SITE_URL=https://example.com
-
-# Resend — https://resend.com/api-keys
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-RESEND_FROM=noreply@example.com   # must be a verified Resend sender domain
-RESEND_TO=you@example.com
 ```
 
 ## Local Development
@@ -85,9 +80,7 @@ CMD ["node", "dist/server/entry.mjs"]
 ```bash
 docker build -t myapp:latest .
 docker run -p 4321:4321 \
-  -e RESEND_API_KEY=re_xxx \
-  -e RESEND_FROM=noreply@example.com \
-  -e RESEND_TO=you@example.com \
+  -e PUBLIC_SITE_URL=https://example.com \
   myapp:latest
 ```
 
@@ -100,9 +93,7 @@ services:
     ports:
       - "4321:4321"
     environment:
-      - RESEND_API_KEY=${RESEND_API_KEY}
-      - RESEND_FROM=${RESEND_FROM}
-      - RESEND_TO=${RESEND_TO}
+      - PUBLIC_SITE_URL=${PUBLIC_SITE_URL}
     restart: unless-stopped
 ```
 

@@ -1,29 +1,95 @@
 ---
 import "@/styles/globals.css";
-import { TopNav } from "@/components/TopNav";
 import Footer from "@/components/Footer.astro";
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogType?: "website" | "product" | "article";
+  canonical?: string;
+  noindex?: boolean;
+  keywords?: string;
 }
 
-const { title = "MyApp", description = "A new Astro project" } = Astro.props;
+const {
+  title = "Website",
+  description = "",
+  ogImage = "/logo.png",
+  ogType = "website",
+  canonical,
+  noindex = false,
+  keywords = "",
+} = Astro.props;
+
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? Astro.site?.toString() ?? "/").replace(
+  /\/$/,
+  "",
+);
+const canonicalUrl = canonical
+  ? new URL(canonical, siteUrl).toString()
+  : new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, siteUrl).toString();
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    {keywords && <meta name="keywords" content={keywords} />}
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {!noindex && (
+      <meta
+        name="robots"
+        content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+      />
+    )}
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.infra.iqkv.com/js/pa-Mztj7APGjf4qQSN-TA-pU.js"></script>
+    <script is:inline>
+      window.plausible =
+        window.plausible ||
+        function (...args) {
+          window.plausible.q = window.plausible.q || [];
+          window.plausible.q.push(args);
+        };
+      window.plausible.init = function (options) {
+        window.plausible.o = options || {};
+      };
+      window.plausible.init();
+    </script>
   </head>
-  <body class="flex flex-col min-h-screen">
-    <TopNav client:load />
-    <main class="flex-1">
+  <body class="relative flex min-h-screen flex-col overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-lg focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <main id="main-content" role="main" class="relative z-10 flex-1">
       <slot />
     </main>
     <Footer />
