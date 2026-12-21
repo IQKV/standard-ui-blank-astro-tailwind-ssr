@@ -5,7 +5,7 @@ Error pages (`404`, `500`) set `export const prerender = true` to be statically 
 
 ## Requirements
 
-- Node.js >= 22.13.0
+- Node.js >= 24
 - pnpm >= 10.33.2
 
 ## Environment Variables
